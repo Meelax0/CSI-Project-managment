@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSI Club - Computer Science & Innovation</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Replace existing font/css links with these -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand" onclick="navigateTo('home')">
+                <div class="logo">CSI</div>
+                <div class="brand-text">
+                    <div class="brand-name">CSI Club</div>
+                    <div class="brand-tagline">Computer Science & Innovation</div>
+                </div>
+            </div>
+    
+            <ul class="navbar-menu">
+                <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="commissions">Commissions</a></li>
+                <li><a href="#" class="nav-link" data-page="projects">All Projects</a></li>
+    
+                <!-- AUTH BUTTONS START -->
+                <li class="nav-separator"></li>
+                <li><a href="signin.html" class="nav-link auth-link">Sign In</a></li>
+                <li><a href="signup.html" class="btn btn-primary nav-btn">Join Us</a></li>
+                <!-- AUTH BUTTONS END -->
+            </ul>
+    
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="mobile-nav">
+                <li><a href="#" class="mobile-nav-link active" data-page="home">Home</a></li>
+                <li><a href="#" class="mobile-nav-link" data-page="commissions">Commissions</a></li>
+                <li><a href="#" class="mobile-nav-link" data-page="projects">All Projects</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="app">
+        <!-- Pages will be loaded here -->
+    </main>
+
+    <!-- Project Detail Modal -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-commission" id="modalCommission">
+                    <span id="modalCommissionIcon"></span>
+                    <span id="modalCommissionName"></span>
+                </div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Description</h3>
+                    <p class="modal-description" id="modalDescription"></p>
+                </div>
+                <div class="modal-section" id="modalTechSection">
+                    <h3 class="modal-section-title">Technologies Used</h3>
+                    <div class="modal-tech-grid" id="modalTechnologies"></div>
+                </div>
+                <div class="modal-section" id="modalTeamSection">
+                    <h3 class="modal-section-title">Team Members</h3>
+                    <div class="modal-team-grid" id="modalTeam"></div>
+                </div>
+                <div class="modal-section" id="modalScreenshotsSection">
+                    <h3 class="modal-section-title">Screenshots</h3>
+                    <div class="modal-screenshots" id="modalScreenshots"></div>
+                </div>
+                <div class="modal-section" id="modalDemoSection">
+                    <a href="#" class="modal-demo-link" id="modalDemoLink" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        View Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">CSI</div>
+                <div>
+                    <div class="footer-title">CSI Club</div>
+                    <p class="footer-desc">Computer Science & Innovation - Fostering creativity and technical
+                        excellence.</p>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('commissions')">Commissions</a></li>
+                    <li><a href="#" onclick="navigateTo('projects')">All Projects</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>University Campus</p>
+                <p>Building C, Room 301</p>
+                <p>csi@university.edu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CSI Club. All rights reserved.</p>
+        </div>
+    </footer>
+    <div class="modal-overlay" id="projectFormModal">
+        <div class="modal">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeFormModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 class="modal-title" id="formModalTitle">Add New Project</h2>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <input type="hidden" id="formProjectId">
+                    <input type="hidden" id="formCommissionId">
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Project Title</label>
+                        <input type="text" class="form-input" id="projectTitleInput" required
+                            placeholder="Enter project title">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Status</label>
+                        <select class="form-input" id="projectStatusInput" required>
+                            <option value="Planned">Planned</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" id="projectDescInput" rows="4" required
+                            placeholder="Describe the project..."></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Technologies (comma separated)</label>
+                        <input type="text" class="form-input" id="projectTechInput"
+                            placeholder="React, Node.js, Python">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label class="form-label">Team Members (comma separated)</label>
+                        <input type="text" class="form-input" id="projectTeamInput" placeholder="John Doe, Jane Smith">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; margin-top: 1rem; padding: 0.8rem;">
+                        <i class="fas fa-save"></i> Save Project
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
